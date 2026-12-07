@@ -95,12 +95,12 @@ export default function CarDetailPage() {
           <ArrowLeft size={15} /> Back to Buy Cars
         </Link>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24, alignItems: 'start' }}>
+        <div className="mt-split-grid">
           <div className="mt-dark-surface" style={{ overflow: 'hidden' }}>
             <img
               src={activeImage || car.image}
               alt={car.name}
-              style={{ width: '100%', height: 360, objectFit: 'cover', display: 'block' }}
+              className="mt-detail-img"
             />
             {car.images?.length > 1 && (
               <div style={{ display: 'flex', gap: 8, padding: '12px 24px 0', flexWrap: 'wrap' }}>

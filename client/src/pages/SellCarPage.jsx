@@ -217,7 +217,7 @@ export default function SellCarPage() {
               <h3 style={{ fontSize: '1rem', marginBottom: 12, color: 'var(--gold-light)' }}>
                 1. Your Contact Details
               </h3>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
+              <div className="mt-form-grid">
                 <div className="form-group">
                   <label>Full Name *</label>
                   <input
@@ -256,7 +256,7 @@ export default function SellCarPage() {
               <h3 style={{ fontSize: '1rem', marginBottom: 12, color: 'var(--gold-light)' }}>
                 2. Vehicle &amp; Document Details
               </h3>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14 }}>
+              <div className="mt-form-grid">
                 <div className="form-group">
                   <label>Car Display Name *</label>
                   <input

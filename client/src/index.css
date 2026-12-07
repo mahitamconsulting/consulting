@@ -27,6 +27,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 * {
@@ -40,6 +41,7 @@ body {
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.5;
+  overflow-x: hidden;
 }
 
 a {
@@ -884,6 +886,158 @@ th {
   background: linear-gradient(135deg, var(--gold) 0%, #b88928 100%);
   color: #050811;
   border-color: var(--gold);
+}
+
+/* Mobile Menu & Responsive UI/UX */
+.mt-mobile-toggle {
+  display: none;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 168, 67, 0.35);
+  color: #f8fafc;
+  border-radius: 9px;
+  padding: 8px 10px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.mt-filter-bar-buy {
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+}
+
+.mt-split-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.mt-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+}
+
+.mt-about-img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  display: block;
+}
+
+.mt-detail-img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+.mt-footer-link {
+  color: #94a3b8;
+  transition: color 0.15s ease;
+}
+
+.mt-footer-link:hover {
+  color: var(--gold-light);
+}
+
+@media (max-width: 980px) {
+  .mt-filter-bar-buy {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .navbar-inner {
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+
+  .mt-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 12px 0 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-link {
+    padding: 11px 14px;
+    width: 100%;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .mt-hero {
+    min-height: auto;
+    padding: 52px 0;
+  }
+
+  .mt-section {
+    padding: 52px 0;
+  }
+
+  .mt-section-head {
+    margin-bottom: 30px;
+  }
+
+  .mt-subhero {
+    padding: 36px 0 46px;
+  }
+
+  .mt-cta-band {
+    padding: 36px 20px;
+  }
+
+  .mt-about-img,
+  .mt-detail-img {
+    height: 230px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mt-filter-bar-buy {
+    grid-template-columns: 1fr;
+    margin-top: -16px;
+    padding: 14px;
+  }
+
+  .cars-grid,
+  .mt-grid-3,
+  .mt-grid-5 {
+    grid-template-columns: 1fr;
+  }
+
+  .mt-dark-surface {
+    padding: 18px !important;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .btn {
+    min-height: 42px;
+  }
 }
 
 

@@ -12,8 +12,6 @@ import {
   Clock,
   Scale,
   ArrowRight,
-  Phone,
-  Mail,
 } from 'lucide-react';
 
 const SERVICES = [
@@ -138,14 +136,7 @@ export default function HomePage() {
       {/* 3. About MahiTam */}
       <section id="about" className="mt-section mt-section-alt">
         <div className="container">
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
-              gap: 36,
-              alignItems: 'center',
-            }}
-          >
+          <div className="mt-split-grid" style={{ alignItems: 'center' }}>
             <div
               style={{
                 borderRadius: 18,
@@ -157,7 +148,7 @@ export default function HomePage() {
               <img
                 src="/inspection-banner.jpg"
                 alt="Automotive consultant inspecting a vehicle"
-                style={{ width: '100%', height: 340, objectFit: 'cover', display: 'block' }}
+                className="mt-about-img"
               />
             </div>
 
@@ -223,7 +214,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. Why Choose MahiTam? */}
-      <section className="mt-section mt-section-alt">
+      <section id="why-mahitam" className="mt-section mt-section-alt">
         <div className="container">
           <div className="mt-section-head">
             <div className="mt-eyebrow">Why Choose MahiTam?</div>
@@ -255,7 +246,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. How It Works */}
-      <section className="mt-section">
+      <section id="how-it-works" className="mt-section">
         <div className="container">
           <div className="mt-section-head">
             <div className="mt-eyebrow">How It Works</div>
@@ -306,80 +297,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* 8. Footer / Contact */}
-      <footer id="contact" className="mt-footer">
-        <div className="container">
-          <div className="mt-footer-grid">
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-                <img
-                  src="/mahitam-logo.jpg"
-                  alt="MahiTam Logo"
-                  style={{ height: 42, width: 'auto', borderRadius: 8, background: '#050811' }}
-                />
-                <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff' }}>MahiTam</span>
-              </div>
-              <p style={{ fontSize: '0.9rem', lineHeight: 1.7 }}>
-                Independent online car consulting platform founded in 2026 in India, helping
-                customers make smarter car-buying and selling decisions.
-              </p>
-            </div>
-
-            <div>
-              <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: 14 }}>Navigation</h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.9rem' }}>
-                <Link to="/">Home</Link>
-                <Link to="/buy">Buy a Car</Link>
-                <Link to="/sell">Sell Your Car</Link>
-                <a href="#services">Our Services</a>
-                <a href="#about">About Us</a>
-              </div>
-            </div>
-
-            <div>
-              <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: 14 }}>Contact Details</h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: '0.9rem' }}>
-                <a href="tel:+918428863860" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <Phone size={15} color="#d4a843" /> +91 8428863860
-                </a>
-                <a href="tel:+919787715732" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <Phone size={15} color="#d4a843" /> +91 9787715732
-                </a>
-                <a href="mailto:mahitamconsulting@gmail.com" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <Mail size={15} color="#d4a843" /> mahitamconsulting@gmail.com
-                </a>
-              </div>
-            </div>
-
-            <div>
-              <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: 14 }}>Follow Us</h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.9rem' }}>
-                <a href="#contact">Instagram (Placeholder)</a>
-                <a href="#contact">LinkedIn (Placeholder)</a>
-                <a href="#contact">YouTube (Placeholder)</a>
-                <a href="#contact">X / Twitter (Placeholder)</a>
-              </div>
-            </div>
-          </div>
-
-          <div
-            style={{
-              borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-              paddingTop: 22,
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: 12,
-              fontSize: '0.86rem',
-            }}
-          >
-            <span>Copyright &copy; 2026 MahiTam. All rights reserved.</span>
-            <span style={{ color: '#64748b' }}>MahiTam Car Consulting · India</span>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

@@ -55,14 +55,7 @@ export default function ContactPage() {
           <ArrowLeft size={15} /> Back to Home
         </Link>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: 24,
-            alignItems: 'start',
-          }}
-        >
+        <div className="mt-split-grid">
           <div className="mt-dark-surface mt-anim-up mt-anim-delay-1" style={{ padding: 28 }}>
             <h2 style={{ fontSize: '1.35rem', marginBottom: 6 }}>Request a Consultation</h2>
             <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: 20 }}>

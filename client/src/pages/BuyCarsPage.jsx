@@ -61,10 +61,7 @@ export default function BuyCarsPage() {
       </section>
 
       <div className="container page-section">
-        <div
-          className="filter-bar mt-dark-surface"
-          style={{ gridTemplateColumns: '2fr 1fr 1fr 1fr auto' }}
-        >
+        <div className="filter-bar mt-dark-surface mt-filter-bar-buy">
           <div className="form-group">
             <label>Car Name / Brand / Location</label>
             <div style={{ position: 'relative' }}>
