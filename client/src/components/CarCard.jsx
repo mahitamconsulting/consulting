@@ -1,0 +1,55 @@
+import { Link } from 'react-router-dom';
+import { Fuel, MapPin, Gauge, Settings2 } from 'lucide-react';
+
+export default function CarCard({ car }) {
+  const statusClass =
+    car.status === 'Available'
+      ? 'badge-available'
+      : car.status === 'Booked'
+      ? 'badge-booked'
+      : 'badge-sold';
+
+  return (
+    <div className="mt-dark-car-card mt-anim-up">
+      <div className="car-img-wrap">
+        <img src={car.image} alt={car.name} />
+        <span className={`badge ${statusClass} car-status-overlay`}>{car.status}</span>
+      </div>
+      <div className="car-body">
+        <div>
+          <div className="car-title">{car.name}</div>
+          <div style={{ fontSize: '0.84rem', color: '#94a3b8' }}>
+            {car.brand} {car.model}{car.year ? ` · ${car.year}` : ''}
+          </div>
+        </div>
+
+        <div className="car-price">₹{Number(car.price).toLocaleString('en-IN')}</div>
+
+        <div className="car-specs">
+          <span className="car-spec-chip">
+            <Fuel size={12} style={{ marginRight: 4, verticalAlign: 'middle' }} />
+            {car.fuelType}
+          </span>
+          <span className="car-spec-chip">
+            <Settings2 size={12} style={{ marginRight: 4, verticalAlign: 'middle' }} />
+            {car.transmission}
+          </span>
+          <span className="car-spec-chip">
+            <Gauge size={12} style={{ marginRight: 4, verticalAlign: 'middle' }} />
+            {Number(car.kilometersDriven || car.mileage || 0).toLocaleString('en-IN')} km
+          </span>
+          <span className="car-spec-chip">
+            <MapPin size={12} style={{ marginRight: 4, verticalAlign: 'middle' }} />
+            {car.location}
+          </span>
+        </div>
+
+        <div style={{ marginTop: 'auto', paddingTop: 8 }}>
+          <Link to={`/cars/${car._id}`} className="btn btn-gold" style={{ width: '100%' }}>
+            {car.status === 'Available' ? 'View & Enquire' : `View Status (${car.status})`}
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
