@@ -23,7 +23,13 @@ export default function CarCard({ car }) {
           </div>
         </div>
 
-        <div className="car-price">₹{Number(car.price).toLocaleString('en-IN')}</div>
+        <div className="car-price">
+          {car.price > 0
+            ? `₹${Number(car.price).toLocaleString('en-IN')}`
+            : car.status === 'Sold'
+            ? 'Sold via MahiTam'
+            : 'Price on Request'}
+        </div>
 
         <div className="car-specs">
           <span className="car-spec-chip">
@@ -34,10 +40,12 @@ export default function CarCard({ car }) {
             <Settings2 size={12} style={{ marginRight: 4, verticalAlign: 'middle' }} />
             {car.transmission}
           </span>
-          <span className="car-spec-chip">
-            <Gauge size={12} style={{ marginRight: 4, verticalAlign: 'middle' }} />
-            {Number(car.kilometersDriven || car.mileage || 0).toLocaleString('en-IN')} km
-          </span>
+          {(car.kilometersDriven || car.mileage) ? (
+            <span className="car-spec-chip">
+              <Gauge size={12} style={{ marginRight: 4, verticalAlign: 'middle' }} />
+              {Number(car.kilometersDriven || car.mileage).toLocaleString('en-IN')} km
+            </span>
+          ) : null}
           <span className="car-spec-chip">
             <MapPin size={12} style={{ marginRight: 4, verticalAlign: 'middle' }} />
             {car.location}

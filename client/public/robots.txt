@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin-login
 
-Sitemap: https://YOURDOMAIN.COM/sitemap.xml
+Sitemap: https://mahitamconsulting.in/sitemap.xml

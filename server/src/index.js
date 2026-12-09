@@ -17,7 +17,10 @@ const contactRoutes = require('./routes/contacts');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+const allowedOrigins = (
+  process.env.CLIENT_URL ||
+  'https://mahitamconsulting.in,https://www.mahitamconsulting.in,http://localhost:5173'
+)
   .split(',')
   .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);

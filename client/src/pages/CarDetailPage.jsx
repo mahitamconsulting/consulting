@@ -134,7 +134,11 @@ export default function CarDetailPage() {
               </div>
 
               <div className="car-price" style={{ fontSize: '1.6rem', margin: '10px 0 16px', color: 'var(--gold-light)' }}>
-                ₹{Number(car.price).toLocaleString('en-IN')}
+                {car.price > 0
+                  ? `₹${Number(car.price).toLocaleString('en-IN')}`
+                  : car.status === 'Sold'
+                  ? 'Sold via MahiTam'
+                  : 'Price on Request'}
               </div>
 
               <div className="car-specs" style={{ marginBottom: 18 }}>
@@ -142,7 +146,9 @@ export default function CarDetailPage() {
                 <span className="car-spec-chip" style={{ background: '#070b16', borderColor: 'rgba(255,255,255,0.12)', color: '#cbd5e1' }}>{car.brand} {car.model}</span>
                 <span className="car-spec-chip" style={{ background: '#070b16', borderColor: 'rgba(255,255,255,0.12)', color: '#cbd5e1' }}><Fuel size={13} /> {car.fuelType}</span>
                 <span className="car-spec-chip" style={{ background: '#070b16', borderColor: 'rgba(255,255,255,0.12)', color: '#cbd5e1' }}><Settings2 size={13} /> {car.transmission}</span>
-                <span className="car-spec-chip" style={{ background: '#070b16', borderColor: 'rgba(255,255,255,0.12)', color: '#cbd5e1' }}><Gauge size={13} /> {Number(car.kilometersDriven || car.mileage || 0).toLocaleString('en-IN')} km</span>
+                {(car.kilometersDriven || car.mileage) ? (
+                  <span className="car-spec-chip" style={{ background: '#070b16', borderColor: 'rgba(255,255,255,0.12)', color: '#cbd5e1' }}><Gauge size={13} /> {Number(car.kilometersDriven || car.mileage).toLocaleString('en-IN')} km</span>
+                ) : null}
                 <span className="car-spec-chip" style={{ background: '#070b16', borderColor: 'rgba(255,255,255,0.12)', color: '#cbd5e1' }}><MapPin size={13} /> {car.location}</span>
                 {car.color && <span className="car-spec-chip" style={{ background: '#070b16', borderColor: 'rgba(255,255,255,0.12)', color: '#cbd5e1' }}>Color: {car.color}</span>}
                 {car.ownerCount && <span className="car-spec-chip" style={{ background: '#070b16', borderColor: 'rgba(255,255,255,0.12)', color: '#cbd5e1' }}>{car.ownerCount}</span>}
