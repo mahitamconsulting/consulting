@@ -13,7 +13,7 @@ import AdminDashboard from './pages/AdminDashboard';
 
 const ROUTE_META = {
   '/': {
-    title: 'MahiTam — Car Consulting & Verified Buying Platform',
+    title: 'MahiTam Car Consulting — Buy & Sell Cars Online in India',
     description:
       'MahiTam Car Consulting — Independent online car consulting platform in India for personalized car-buying guidance, used car comparisons, and buyer-seller connections.',
   },
