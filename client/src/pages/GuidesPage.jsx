@@ -1,9 +1,28 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, ArrowRight, Clock } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { GUIDES } from '../data/guides';
 
+const CATEGORIES = [
+  'All',
+  'Used Car Guidance',
+  'Budget Buying',
+  'Car Comparison',
+  'Car Selling Assistance',
+  'Car Buying Guide',
+  'Fuel Comparison',
+  'Family Car Guide',
+];
+
 export default function GuidesPage() {
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const filteredGuides =
+    activeCategory === 'All'
+      ? GUIDES
+      : GUIDES.filter((g) => g.category === activeCategory);
+
   return (
     <div className="mt-page" style={{ minHeight: 'calc(100vh - 74px)' }}>
       <section className="mt-subhero">
@@ -15,17 +34,31 @@ export default function GuidesPage() {
             ]}
           />
           <div className="mt-eyebrow">MahiTam Knowledge Hub</div>
-          <h1>Car Buying &amp; Selling Guides for India</h1>
+          <h1>Used Car Buying Guides and Expert Tips</h1>
           <p>
-            Practical, unbiased articles covering budget cars, used car checklists, fuel
-            comparisons, and resale tips to help you make informed automotive decisions.
+            Practical, unbiased articles covering used car checklists, document verification, budget
+            cars under ₹5 lakh and ₹10 lakh, fuel comparisons, and selling tips for Tiruppur and
+            India.
           </p>
         </div>
       </section>
 
       <div className="container page-section">
+        <div className="tabs" style={{ marginBottom: 24 }}>
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              className={`mt-dark-tab ${activeCategory === cat ? 'active' : ''}`}
+              onClick={() => setActiveCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
         <div className="mt-grid-3">
-          {GUIDES.map((guide) => (
+          {filteredGuides.map((guide) => (
             <article key={guide.slug} className="mt-card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, fontSize: '0.8rem' }}>
                 <span className="badge badge-info">{guide.category}</span>

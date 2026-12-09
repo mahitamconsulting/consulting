@@ -14,8 +14,11 @@ export default function CarCard({ car }) {
       <div className="car-img-wrap">
         <img
           src={car.image}
-          alt={`${car.name} ${car.fuelType} ${car.transmission} ${car.location || ''}`.trim()}
+          alt={`${car.name} ${car.fuelType} ${car.transmission} used car${car.location ? ` in ${car.location}` : ''}`.trim()}
+          width="400"
+          height="260"
           loading="lazy"
+          decoding="async"
         />
         <span className={`badge ${statusClass} car-status-overlay`}>{car.status}</span>
       </div>

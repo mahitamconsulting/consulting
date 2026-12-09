@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { GitCompare, ArrowRight } from 'lucide-react';
+import { GitCompare, ArrowRight, CheckCircle2 } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
 
 const FUEL_DATA = {
@@ -51,10 +51,10 @@ export default function CarComparisonPage() {
             ]}
           />
           <div className="mt-eyebrow">Side-by-Side Advisory</div>
-          <h1>Car Comparison: Fuel Types, New vs Used &amp; Ownership Fit</h1>
+          <h1>Compare Used Cars and Choose Confidently</h1>
           <p>
-            Compare fuel options and ownership trade-offs clearly before choosing your next car in
-            India.
+            Compare second hand cars across fuel types, ownership costs, body styles, and new vs
+            used trade-offs before buying in Tiruppur or Tamil Nadu.
           </p>
         </div>
       </section>
@@ -131,7 +131,7 @@ export default function CarComparisonPage() {
         <h2 style={{ fontSize: '1.4rem', marginBottom: 18 }}>
           New Car vs Used Car Comparison
         </h2>
-        <div className="mt-split-grid" style={{ marginBottom: 36 }}>
+        <div className="mt-split-grid" style={{ marginBottom: 32 }}>
           <div className="mt-card">
             <h3 style={{ fontSize: '1.15rem', marginBottom: 10, color: 'var(--gold-light)' }}>
               Choosing a New Car
@@ -152,6 +152,30 @@ export default function CarComparisonPage() {
           </div>
         </div>
 
+        <div className="mt-dark-surface" style={{ padding: 28, marginBottom: 36 }}>
+          <h2 style={{ fontSize: '1.35rem', marginBottom: 14 }}>
+            Practical Factors When Comparing Two Used Cars
+          </h2>
+          <ul className="mt-checklist">
+            <li>
+              <CheckCircle2 size={18} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+              <span><strong>Age vs. Odometer Balance:</strong> A well-maintained 4-year-old car with authorized service history often beats a neglected newer listing.</span>
+            </li>
+            <li>
+              <CheckCircle2 size={18} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+              <span><strong>Service &amp; Parts Availability:</strong> Check authorized and independent service support around Tiruppur, Coimbatore, or Erode before picking rare models.</span>
+            </li>
+            <li>
+              <CheckCircle2 size={18} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+              <span><strong>Upcoming Wear Items:</strong> Compare tyre tread life, battery age, brake pads, and insurance renewal due dates—not just sticker price.</span>
+            </li>
+            <li>
+              <CheckCircle2 size={18} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+              <span><strong>Transmission &amp; Traffic Comfort:</strong> For stop-and-go city commuting, compare torque-converter, CVT, and AMT smoothness rather than fuel economy alone.</span>
+            </li>
+          </ul>
+        </div>
+
         <div className="mt-cta-band">
           <h2 style={{ fontSize: '1.55rem', marginBottom: 12 }}>
             Still Deciding Between Two Models?
@@ -163,6 +187,9 @@ export default function CarComparisonPage() {
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/contact" className="btn btn-gold">
               Get Personalized Comparison <ArrowRight size={16} />
+            </Link>
+            <Link to="/vehicle-inspection" className="btn btn-gold-outline">
+              Vehicle Inspection Guide
             </Link>
             <Link to="/guides/petrol-vs-diesel-vs-cng-which-is-better" className="btn btn-gold-outline">
               Read Fuel Guide

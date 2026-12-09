@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, RotateCcw } from 'lucide-react';
+import { Search, RotateCcw, CheckCircle2, ArrowRight } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import CarCard from '../components/CarCard';
 import Breadcrumbs from '../components/Breadcrumbs';
@@ -54,15 +54,15 @@ export default function BuyCarsPage() {
       <section className="mt-subhero mt-subhero-buy">
         <div className="container mt-anim-up">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Buy a Car' }]} />
-          <div className="mt-eyebrow">MahiTam Inventory</div>
-          <h1>Buy a Car with Guided Car Buying Assistance</h1>
+          <div className="mt-eyebrow">Used Car Buying Assistance · Tiruppur</div>
+          <h1>Find Your Ideal Used Car with MahiTam</h1>
           <p>
-            Browse vehicles across All, Available, and Sold categories. Filter by car name, fuel
-            type, and budget range, or explore our{' '}
+            Browse curated vehicles and recent consultation records, filter by fuel type or budget,
+            or request personalized{' '}
             <Link to="/used-car-consultation" style={{ color: 'var(--gold-light)', textDecoration: 'underline' }}>
-              used car consultation
+              online used car consultation
             </Link>{' '}
-            service.
+            for Tiruppur and nearby Tamil Nadu towns.
           </p>
         </div>
       </section>
@@ -86,7 +86,7 @@ export default function BuyCarsPage() {
                 type="text"
                 className="input"
                 style={{ paddingLeft: 34 }}
-                placeholder="Search Creta, Tata, Hybrid, Mumbai..."
+                placeholder="Search Swift, Creta, Diesel, Tiruppur..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -176,7 +176,11 @@ export default function BuyCarsPage() {
 
         {!loading && cars.length === 0 ? (
           <div className="mt-dark-surface" style={{ padding: 40, textAlign: 'center', color: '#94a3b8' }}>
-            No cars found in the <strong>{category}</strong> category with your current filters.
+            No cars found in the <strong>{category}</strong> category with your current filters.{' '}
+            <Link to="/contact" style={{ color: 'var(--gold-light)', textDecoration: 'underline' }}>
+              Request personalized used car recommendations
+            </Link>
+            .
           </div>
         ) : (
           <div className="cars-grid">
@@ -185,6 +189,71 @@ export default function BuyCarsPage() {
             ))}
           </div>
         )}
+
+        {/* Buying Guidance Section */}
+        <section className="mt-dark-surface" style={{ padding: 28, marginTop: 42 }}>
+          <h2 style={{ fontSize: '1.4rem', marginBottom: 12 }}>
+            How to Choose the Right Used Car for Your Budget
+          </h2>
+          <p style={{ color: '#cbd5e1', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: 20 }}>
+            Whether you are looking for a hatchback under ₹5 lakh or a family SUV around ₹10 lakh
+            in Tiruppur, Avinashi, or Palladam, smart shortlisting goes beyond the asking price.
+          </p>
+
+          <div className="mt-split-grid" style={{ marginBottom: 22 }}>
+            <div>
+              <h3 style={{ fontSize: '1.08rem', color: 'var(--gold-light)', marginBottom: 10 }}>
+                Key Factors to Evaluate
+              </h3>
+              <ul className="mt-checklist">
+                <li>
+                  <CheckCircle2 size={17} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span><strong>Budget &amp; Reserve:</strong> Keep 8–10% aside for RC transfer, insurance renewal, service fluids, and tyres.</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={17} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span><strong>Petrol vs. Diesel:</strong> Petrol fits under 1,000 km/month city commutes; diesel makes sense mainly for steady highway travel.</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={17} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span><strong>Ownership &amp; Odometer Context:</strong> Match odometer readings with service invoices, pedal wear, and tyre manufacturing dates.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 style={{ fontSize: '1.08rem', color: 'var(--gold-light)', marginBottom: 10 }}>
+                Questions to Ask Before Paying an Advance
+              </h3>
+              <ul className="mt-checklist">
+                <li>
+                  <CheckCircle2 size={17} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>Is the vehicle free of active bank hypothecation, or is Form 35 &amp; NOC available?</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={17} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>Are original RC, valid insurance, and PUC records ready for RTO transfer?</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={17} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>Has the car had a pre-purchase inspection and proper cold-start road test?</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <Link to="/car-comparison" className="btn btn-gold">
+              Compare Used Cars <ArrowRight size={16} />
+            </Link>
+            <Link to="/vehicle-inspection" className="btn btn-gold-outline">
+              Vehicle Inspection Assistance
+            </Link>
+            <Link to="/guides/complete-used-car-buying-checklist" className="btn btn-gold-outline">
+              Full Buying Checklist
+            </Link>
+          </div>
+        </section>
       </div>
     </div>
   );

@@ -495,7 +495,7 @@ th {
   padding: 80px 0;
   background-image:
     linear-gradient(95deg, rgba(5, 8, 17, 0.94) 0%, rgba(10, 15, 30, 0.82) 52%, rgba(5, 8, 17, 0.65) 100%),
-    url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85');
+    url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1440&q=75');
   background-size: cover;
   background-position: center;
   border-bottom: 1px solid rgba(212, 168, 67, 0.18);
@@ -653,19 +653,19 @@ th {
 .mt-subhero-buy {
   background-image:
     linear-gradient(95deg, rgba(5, 8, 17, 0.92) 0%, rgba(10, 15, 30, 0.8) 55%, rgba(5, 8, 17, 0.65) 100%),
-    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85');
+    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1440&q=75');
 }
 
 .mt-subhero-sell {
   background-image:
     linear-gradient(95deg, rgba(5, 8, 17, 0.92) 0%, rgba(10, 15, 30, 0.8) 55%, rgba(5, 8, 17, 0.65) 100%),
-    url('https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1800&q=85');
+    url('https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1440&q=75');
 }
 
 .mt-subhero-contact {
   background-image:
     linear-gradient(95deg, rgba(5, 8, 17, 0.92) 0%, rgba(10, 15, 30, 0.8) 55%, rgba(5, 8, 17, 0.65) 100%),
-    url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1800&q=85');
+    url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1440&q=75');
 }
 
 .mt-subhero h1 {
@@ -682,7 +682,7 @@ th {
 .mt-page-buy {
   background-image:
     linear-gradient(180deg, rgba(5, 8, 17, 0.84) 0%, rgba(5, 8, 17, 0.94) 100%),
-    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80');
+    url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1440&q=75');
   background-size: cover;
   background-position: center top;
 }
@@ -690,7 +690,7 @@ th {
 .mt-page-sell {
   background-image:
     linear-gradient(180deg, rgba(5, 8, 17, 0.84) 0%, rgba(5, 8, 17, 0.94) 100%),
-    url('https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1600&q=80');
+    url('https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1440&q=75');
   background-size: cover;
   background-position: center top;
 }
@@ -698,7 +698,7 @@ th {
 .mt-page-contact {
   background-image:
     linear-gradient(180deg, rgba(5, 8, 17, 0.84) 0%, rgba(5, 8, 17, 0.94) 100%),
-    url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1600&q=80');
+    url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1440&q=75');
   background-size: cover;
   background-position: center top;
 }
@@ -1072,6 +1072,89 @@ th {
   .btn {
     min-height: 42px;
   }
+}
+
+/* SEO & Conversion Helpers (Area Chips, FAQ, Checklists, WhatsApp Button) */
+.mt-area-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mt-area-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(212, 168, 67, 0.1);
+  border: 1px solid rgba(212, 168, 67, 0.32);
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.mt-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mt-faq-item {
+  background: var(--navy-800);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 20px 24px;
+}
+
+.mt-faq-item summary {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: #ffffff;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.mt-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.mt-faq-item p {
+  margin-top: 12px;
+  color: #cbd5e1;
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.mt-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mt-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #cbd5e1;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.btn-whatsapp {
+  background: #16a34a;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.btn-whatsapp:hover:not(:disabled) {
+  background: #15803d;
+  transform: translateY(-1px);
 }
 
 

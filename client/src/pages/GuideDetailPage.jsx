@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Clock, ArrowRight } from 'lucide-react';
+import { ArrowLeft, Clock, ArrowRight, User, Calendar } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { getGuideBySlug, GUIDES } from '../data/guides';
 import NotFoundPage from './NotFoundPage';
@@ -27,8 +27,16 @@ export default function GuideDetailPage() {
           />
           <div className="mt-eyebrow">{guide.category}</div>
           <h1>{guide.title}</h1>
-          <p style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-            <Clock size={15} /> {guide.readTime} · MahiTam Editorial Guide
+          <p style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16, fontSize: '0.92rem' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <User size={14} /> {guide.author || 'MahiTam Editorial Team'}
+            </span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Calendar size={14} /> Updated {guide.updatedAt || guide.publishedAt}
+            </span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Clock size={14} /> {guide.readTime}
+            </span>
           </p>
         </div>
       </section>
@@ -66,19 +74,21 @@ export default function GuideDetailPage() {
               flexWrap: 'wrap',
             }}
           >
-            <Link to="/buy" className="btn btn-gold">
-              Browse Cars <ArrowRight size={16} />
-            </Link>
+            {guide.relatedService && (
+              <Link to={guide.relatedService.to} className="btn btn-gold">
+                {guide.relatedService.label} <ArrowRight size={16} />
+              </Link>
+            )}
             <Link to="/used-car-consultation" className="btn btn-gold-outline">
-              Used Car Consultation
+              Online Consultation
             </Link>
             <Link to="/contact" className="btn btn-gold-outline">
-              Talk to an Expert
+              Talk to MahiTam
             </Link>
           </div>
         </article>
 
-        <h2 style={{ fontSize: '1.3rem', marginBottom: 16 }}>More Car Guides</h2>
+        <h2 style={{ fontSize: '1.3rem', marginBottom: 16 }}>More Used Car Guides</h2>
         <div className="mt-grid-3">
           {related.map((item) => (
             <div key={item.slug} className="mt-card" style={{ padding: 20 }}>

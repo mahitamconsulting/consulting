@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Send, Phone, Mail } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Send, Phone, Mail, MessageCircle, MapPin } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { SERVICE_AREAS, buildWhatsAppUrl } from '../utils/seo';
 
 const INITIAL_FORM = {
   name: '',
@@ -43,11 +44,12 @@ export default function ContactPage() {
       <section className="mt-subhero mt-subhero-contact">
         <div className="container mt-anim-up">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]} />
-          <div className="mt-eyebrow">Contact &amp; Consultation</div>
-          <h1>Talk to a MahiTam Car Buying &amp; Selling Expert</h1>
+          <div className="mt-eyebrow">Contact &amp; Online Consultation</div>
+          <h1>Talk to MahiTam About Your Next Used Car</h1>
           <p>
-            Looking for car buying consultation in Coimbatore, Chennai, Tamil Nadu, or anywhere in
-            India? Send your requirements below and our consulting team will respond.
+            Looking for used car consultation in Tiruppur, Avinashi, Palladam, Coimbatore, Erode, or
+            anywhere in Tamil Nadu? Send your enquiry below or reach us directly by phone or
+            WhatsApp.
           </p>
         </div>
       </section>
@@ -59,9 +61,10 @@ export default function ContactPage() {
 
         <div className="mt-split-grid">
           <div className="mt-dark-surface mt-anim-up mt-anim-delay-1" style={{ padding: 28 }}>
-            <h2 style={{ fontSize: '1.35rem', marginBottom: 6 }}>Request a Consultation</h2>
+            <h2 style={{ fontSize: '1.35rem', marginBottom: 6 }}>Request Online Consultation</h2>
             <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: 20 }}>
-              Fill out the form and your inquiry will appear immediately in the MahiTam Admin panel.
+              Share your budget, location, and car requirements below and our consulting team will
+              get back to you.
             </p>
 
             {error && <div className="alert alert-error">{error}</div>}
@@ -124,7 +127,7 @@ export default function ContactPage() {
                 <label>Preferred Car / Fuel Type / Budget (Optional)</label>
                 <input
                   className="input"
-                  placeholder="e.g. Hybrid SUV under ₹20L"
+                  placeholder="e.g. Petrol hatchback under ₹6L in Tiruppur"
                   value={form.preferredDetails}
                   onChange={(e) => setForm({ ...form, preferredDetails: e.target.value })}
                 />
@@ -136,7 +139,7 @@ export default function ContactPage() {
                   className="textarea"
                   rows={4}
                   required
-                  placeholder="Tell us what kind of guidance you are looking for..."
+                  placeholder="Tell us your city, driving usage, and what kind of guidance you are looking for..."
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                 />
@@ -150,15 +153,16 @@ export default function ContactPage() {
           </div>
 
           <div className="mt-dark-surface mt-anim-up mt-anim-delay-1" style={{ padding: 28 }}>
-            <h3 style={{ fontSize: '1.2rem', marginBottom: 14, color: 'var(--gold-light)' }}>
+            <h2 style={{ fontSize: '1.25rem', marginBottom: 12, color: 'var(--gold-light)' }}>
               MahiTam Car Consulting
-            </h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.94rem', lineHeight: 1.7, marginBottom: 22 }}>
-              Founded in 2026 in India, MahiTam offers independent, transparent car-buying and
-              selling guidance tailored to your requirements.
+            </h2>
+            <p style={{ color: '#cbd5e1', fontSize: '0.94rem', lineHeight: 1.7, marginBottom: 20 }}>
+              An independent online used car consulting platform founded in 2026, providing
+              transparent buying guidance, comparisons, inspection coordination, and selling support
+              for Tiruppur and Tamil Nadu.
             </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14, color: '#cbd5e1', fontSize: '0.92rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14, color: '#cbd5e1', fontSize: '0.92rem', marginBottom: 24 }}>
               <a href="tel:+918428863860" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <Phone size={16} color="#d4a843" />
                 <span>+91 8428863860</span>
@@ -171,6 +175,29 @@ export default function ContactPage() {
                 <Mail size={16} color="#d4a843" />
                 <span>mahitamconsulting@gmail.com</span>
               </a>
+            </div>
+
+            <a
+              href={buildWhatsAppUrl('Hello MahiTam, I would like to schedule a used car consultation.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp"
+              style={{ width: '100%', marginBottom: 24 }}
+            >
+              <MessageCircle size={17} /> Message on WhatsApp
+            </a>
+
+            <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 18 }}>
+              <h3 style={{ fontSize: '0.98rem', color: '#fff', marginBottom: 10 }}>
+                Primary Online Consulting Coverage
+              </h3>
+              <div className="mt-area-chips">
+                {SERVICE_AREAS.map((area) => (
+                  <span key={area} className="mt-area-chip">
+                    <MapPin size={12} color="#d4a843" /> {area}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>

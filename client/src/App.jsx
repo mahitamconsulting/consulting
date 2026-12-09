@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect, lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -9,14 +9,18 @@ import CarDetailPage from './pages/CarDetailPage';
 import SellCarPage from './pages/SellCarPage';
 import UsedCarConsultationPage from './pages/UsedCarConsultationPage';
 import CarComparisonPage from './pages/CarComparisonPage';
+import VehicleInspectionPage from './pages/VehicleInspectionPage';
+import HowItWorksPage from './pages/HowItWorksPage';
 import AboutPage from './pages/AboutPage';
 import GuidesPage from './pages/GuidesPage';
 import GuideDetailPage from './pages/GuideDetailPage';
 import ContactPage from './pages/ContactPage';
-import AdminLoginPage from './pages/AdminLoginPage';
-import AdminDashboard from './pages/AdminDashboard';
 import NotFoundPage from './pages/NotFoundPage';
-import { resolveSeoForPath, SITE_URL } from './utils/seo';
+import { resolveSeoForPath, buildStructuredDataGraph } from './utils/seo';
+import { initAnalytics, trackPageView } from './utils/analytics';
+
+const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 
 function setMetaAttr(selector, attr, value) {
   const el = document.querySelector(selector);
@@ -27,6 +31,7 @@ function RouteMeta() {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    initAnalytics();
     const seo = resolveSeoForPath(pathname);
     document.title = seo.title;
 
@@ -35,6 +40,7 @@ function RouteMeta() {
     setMetaAttr('link[rel="canonical"]', 'href', seo.canonical);
     setMetaAttr('meta[property="og:title"]', 'content', seo.title);
     setMetaAttr('meta[property="og:description"]', 'content', seo.description);
+    setMetaAttr('meta[property="og:type"]', 'content', seo.ogType || 'website');
     setMetaAttr('meta[property="og:url"]', 'content', seo.canonical);
     setMetaAttr('meta[name="twitter:title"]', 'content', seo.title);
     setMetaAttr('meta[name="twitter:description"]', 'content', seo.description);
@@ -42,42 +48,7 @@ function RouteMeta() {
     const existingScript = document.getElementById('mt-dynamic-ldjson');
     if (existingScript) existingScript.remove();
 
-    const graph = [];
-    if (seo.breadcrumbs && seo.breadcrumbs.length > 0) {
-      graph.push({
-        '@type': 'BreadcrumbList',
-        itemListElement: seo.breadcrumbs.map((b, idx) => ({
-          '@type': 'ListItem',
-          position: idx + 1,
-          name: b.name,
-          item: b.url,
-        })),
-      });
-    }
-
-    if (seo.article) {
-      graph.push({
-        '@type': 'Article',
-        headline: seo.article.title,
-        description: seo.article.description,
-        datePublished: seo.article.publishedAt,
-        dateModified: seo.article.publishedAt,
-        author: {
-          '@type': 'Organization',
-          name: 'MahiTam Car Consulting',
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'MahiTam Car Consulting',
-          logo: {
-            '@type': 'ImageObject',
-            url: `${SITE_URL}/mahitam-logo.jpg`,
-          },
-        },
-        mainEntityOfPage: seo.canonical,
-      });
-    }
-
+    const graph = buildStructuredDataGraph(seo);
     if (graph.length > 0) {
       const script = document.createElement('script');
       script.id = 'mt-dynamic-ldjson';
@@ -89,6 +60,7 @@ function RouteMeta() {
       document.head.appendChild(script);
     }
 
+    trackPageView(pathname, seo.title);
     window.scrollTo(0, 0);
   }, [pathname]);
 
@@ -98,35 +70,50 @@ function RouteMeta() {
 function AdminRoute() {
   const { user, loading } = useAuth();
   if (loading) return <div className="container page-section">Loading...</div>;
-  if (!user || user.role !== 'admin') {
-    return <AdminLoginPage />;
-  }
-  return <AdminDashboard />;
+  return (
+    <Suspense fallback={<div className="container page-section">Loading portal...</div>}>
+      {!user || user.role !== 'admin' ? <AdminLoginPage /> : <AdminDashboard />}
+    </Suspense>
+  );
 }
 
-export default function App() {
+export function AppShell() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <RouteMeta />
-        <Navbar />
+      <RouteMeta />
+      <Navbar />
+      <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/buy" element={<BuyCarsPage />} />
+          <Route path="/buy-a-car" element={<Navigate to="/buy" replace />} />
           <Route path="/cars/:id" element={<CarDetailPage />} />
           <Route path="/sell" element={<SellCarPage />} />
+          <Route path="/sell-your-car" element={<Navigate to="/sell" replace />} />
           <Route path="/used-car-consultation" element={<UsedCarConsultationPage />} />
           <Route path="/car-comparison" element={<CarComparisonPage />} />
+          <Route path="/vehicle-inspection" element={<VehicleInspectionPage />} />
+          <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/about-us" element={<Navigate to="/about" replace />} />
           <Route path="/guides" element={<GuidesPage />} />
+          <Route path="/blog" element={<Navigate to="/guides" replace />} />
           <Route path="/guides/:slug" element={<GuideDetailPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/admin" element={<AdminRoute />} />
           <Route path="/admin-login" element={<AdminRoute />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
-        <Footer />
-      </BrowserRouter>
+      </main>
+      <Footer />
     </AuthProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   );
 }

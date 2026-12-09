@@ -186,11 +186,11 @@ export default function SellCarPage() {
       <section className="mt-subhero mt-subhero-sell">
         <div className="container mt-anim-up">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Sell Your Car' }]} />
-          <div className="mt-eyebrow">Sell With MahiTam</div>
-          <h1>Sell Your Car with Transparent Selling Assistance</h1>
+          <div className="mt-eyebrow">Used Car Selling Assistance · Tiruppur</div>
+          <h1>Get Guidance to Sell Your Used Car</h1>
           <p>
-            Submit your contact, vehicle, and document details below for guided car selling
-            assistance. Our Admin team reviews every listing before publishing it on MahiTam.
+            Submit your vehicle details, RC book photo, and validity dates below for transparent
+            selling guidance and buyer coordination across Tiruppur and Tamil Nadu.
           </p>
         </div>
       </section>
@@ -203,7 +203,7 @@ export default function SellCarPage() {
         <div className="mt-dark-surface mt-anim-up mt-anim-delay-1" style={{ padding: 28 }}>
           <h2 style={{ fontSize: '1.4rem', marginBottom: 6 }}>Vehicle Sale Submission Form</h2>
           <p style={{ color: '#94a3b8', marginBottom: 22, fontSize: '0.92rem' }}>
-            All fields are required. Your submission is sent directly to the MahiTam Admin panel.
+            All fields are required. Your submission is reviewed by the MahiTam consulting team.
           </p>
 
           {error && <div className="alert alert-error">{error}</div>}
@@ -225,7 +225,7 @@ export default function SellCarPage() {
                   <input
                     className="input"
                     required
-                    placeholder="Your name or dealership"
+                    placeholder="Your full name"
                     value={form.sellerName}
                     onChange={(e) => setForm({ ...form, sellerName: e.target.value })}
                   />
@@ -294,7 +294,7 @@ export default function SellCarPage() {
                   <input
                     className="input"
                     required
-                    placeholder="e.g. TN 01 AB 1234"
+                    placeholder="e.g. TN 39 AB 1234"
                     value={form.vehicleNumber}
                     onChange={(e) => setForm({ ...form, vehicleNumber: e.target.value })}
                   />
@@ -346,7 +346,7 @@ export default function SellCarPage() {
                     type="number"
                     className="input"
                     required
-                    placeholder="1500000"
+                    placeholder="750000"
                     value={form.price}
                     onChange={(e) => setForm({ ...form, price: e.target.value })}
                   />
@@ -357,7 +357,7 @@ export default function SellCarPage() {
                     type="number"
                     className="input"
                     required
-                    placeholder="e.g. 24000"
+                    placeholder="e.g. 42000"
                     value={form.kilometersDriven}
                     onChange={(e) => setForm({ ...form, kilometersDriven: e.target.value })}
                   />
@@ -392,7 +392,7 @@ export default function SellCarPage() {
                   <input
                     className="input"
                     required
-                    placeholder="e.g. Chennai"
+                    placeholder="e.g. Tiruppur"
                     value={form.location}
                     onChange={(e) => setForm({ ...form, location: e.target.value })}
                   />
@@ -421,7 +421,7 @@ export default function SellCarPage() {
                     <div style={{ marginTop: 10 }}>
                       <img
                         src={form.rcBookPhoto}
-                        alt="RC Book Preview"
+                        alt="Uploaded RC book preview"
                         style={{
                           maxHeight: 140,
                           borderRadius: 8,
@@ -460,7 +460,7 @@ export default function SellCarPage() {
                         <div key={idx} style={{ position: 'relative' }}>
                           <img
                             src={src}
-                            alt={`Car ${idx + 1}`}
+                            alt={`Uploaded car angle ${idx + 1}`}
                             style={{
                               width: 110,
                               height: 78,
@@ -517,6 +517,63 @@ export default function SellCarPage() {
             </button>
           </form>
         </div>
+
+        {/* Selling Guidance Section */}
+        <section className="mt-dark-surface" style={{ padding: 28, marginTop: 32 }}>
+          <h2 style={{ fontSize: '1.35rem', marginBottom: 14 }}>
+            Practical Guidance Before Selling Your Used Car
+          </h2>
+          <div className="mt-split-grid" style={{ marginBottom: 18 }}>
+            <div>
+              <h3 style={{ fontSize: '1.05rem', color: 'var(--gold-light)', marginBottom: 10 }}>
+                Documents to Keep Ready
+              </h3>
+              <ul className="mt-checklist">
+                <li>
+                  <CheckCircle2 size={17} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>Original Registration Certificate (RC) and valid comprehensive or third-party insurance.</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={17} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>Valid PUC certificate, Fitness Certificate (FC) if applicable, and service records.</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={17} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>Bank NOC &amp; Form 35 if the car was previously under a loan, plus signed Form 29 &amp; Form 30 at transfer.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 style={{ fontSize: '1.05rem', color: 'var(--gold-light)', marginBottom: 10 }}>
+                Resale Value &amp; Common Mistakes
+              </h3>
+              <ul className="mt-checklist">
+                <li>
+                  <CheckCircle2 size={17} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span><strong>Price realistically:</strong> Compare exact variant, year, fuel type, and owner count in Tiruppur and Tamil Nadu.</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={17} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span><strong>Clean presentation:</strong> Clear personal items, wash the car, and photograph all angles in daylight.</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={17} color="#d4a843" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span><strong>Never skip RC transfer follow-up:</strong> Always complete RTO ownership transfer paperwork properly.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <Link to="/guides/how-to-calculate-resale-value-of-your-car" className="btn btn-gold-outline btn-sm">
+              Resale Value Guide
+            </Link>
+            <Link to="/guides/how-to-sell-your-car-at-a-better-price" className="btn btn-gold-outline btn-sm">
+              Selling Tips Guide
+            </Link>
+          </div>
+        </section>
       </div>
     </div>
   );

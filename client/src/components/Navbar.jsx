@@ -23,17 +23,23 @@ export default function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <Link to="/" className="brand">
-          <img
-            src="/mahitam-logo.jpg"
-            alt="MahiTam Car Consulting"
-            style={{
-              height: 44,
-              width: 'auto',
-              borderRadius: 8,
-              objectFit: 'contain',
-              background: '#050811',
-            }}
-          />
+          <picture>
+            <source srcSet="/mahitam-logo.webp" type="image/webp" />
+            <img
+              src="/mahitam-logo.jpg"
+              alt="MahiTam Car Consulting logo"
+              width="66"
+              height="44"
+              decoding="async"
+              style={{
+                height: 44,
+                width: 'auto',
+                borderRadius: 8,
+                objectFit: 'contain',
+                background: '#050811',
+              }}
+            />
+          </picture>
           <span>MahiTam</span>
         </Link>
 
@@ -47,7 +53,7 @@ export default function Navbar() {
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
 
-        <nav className={`nav-links ${menuOpen ? 'open' : ''}`}>
+        <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">
           <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}>
             Home
           </Link>
