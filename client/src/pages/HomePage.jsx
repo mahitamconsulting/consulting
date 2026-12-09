@@ -12,6 +12,7 @@ import {
   Clock,
   Scale,
   ArrowRight,
+  BookOpen,
 } from 'lucide-react';
 
 const SERVICES = [
@@ -109,17 +110,18 @@ export default function HomePage() {
       {/* 2. Hero Section */}
       <section className="mt-hero">
         <div className="container">
-          <div style={{ maxWidth: 680 }}>
+          <div style={{ maxWidth: 690 }}>
             <div className="mt-eyebrow mt-anim-up">
-              <span>Founded in 2026 · India</span>
+              <span>Independent Car Buying Consultant · India &amp; Tamil Nadu</span>
             </div>
             <h1 className="mt-hero-title mt-anim-up mt-anim-delay-1">
-              Your Journey to the <span className="mt-gold-text">Right Car</span> Starts Here.
+              Find the Right Car with{' '}
+              <span className="mt-gold-text">Expert Car Buying Guidance</span>
             </h1>
             <p className="mt-anim-up mt-anim-delay-2" style={{ color: '#cbd5e1', fontSize: '1.1rem', lineHeight: 1.7, marginBottom: 30 }}>
-              MahiTam provides personalized car-buying and selling guidance, clear vehicle
-              comparisons, used-car advisory, and seamless buyer-seller connections—built around
-              your needs.
+              MahiTam provides personalized online car consultation, used car buying guidance, side-by-side
+              car comparisons, vehicle inspection coordination, and car selling assistance across
+              India—with focused support across Tamil Nadu, including Coimbatore and Chennai.
             </p>
             <div className="mt-anim-up mt-anim-delay-3" style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
               <Link to="/buy" className="btn btn-gold" style={{ padding: '13px 26px', fontSize: '0.98rem' }}>
@@ -147,33 +149,36 @@ export default function HomePage() {
             >
               <img
                 src="/inspection-banner.jpg"
-                alt="Automotive consultant inspecting a vehicle"
+                alt="Independent MahiTam car consultant inspecting a vehicle engine bay before purchase"
                 className="mt-about-img"
+                loading="lazy"
               />
             </div>
 
             <div>
               <div className="mt-eyebrow">About MahiTam</div>
               <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.25rem)', fontWeight: 800, marginBottom: 16 }}>
-                An Independent Automotive Consulting Brand
+                An Independent Car Consultant Built for Clarity
               </h2>
               <p style={{ color: '#cbd5e1', fontSize: '1rem', lineHeight: 1.75, marginBottom: 16 }}>
-                Founded in 2026 in India, <strong>MahiTam</strong> was created with a simple
-                purpose: to bring clarity, transparency, and trust to every car-buying and
-                selling decision.
+                Founded in 2026 in India, <strong>MahiTam Car Consulting</strong> helps car buyers
+                and sellers make informed decisions through personalized car buying consultation,
+                new and used car guidance, and transparent buyer-seller connections.
               </p>
               <p style={{ color: '#94a3b8', fontSize: '0.96rem', lineHeight: 1.75, marginBottom: 24 }}>
-                Choosing or selling a vehicle shouldn&apos;t feel overwhelming. As an independent
-                consulting platform, we put customer-first guidance ahead of everything else—helping
-                you compare options, evaluate used vehicles thoughtfully, and connect with the
-                right buyers or sellers.
+                Whether you are comparing fuel options in Chennai, evaluating a pre-owned SUV in
+                Coimbatore, or seeking car selling assistance anywhere in India, our independent
+                advisory focuses purely on what fits your needs.
               </p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <Link to="/buy" className="btn btn-gold-outline">
-                  Browse Available Cars
+                <Link to="/used-car-consultation" className="btn btn-gold-outline">
+                  Used Car Consultation
                 </Link>
-                <Link to="/sell" className="btn btn-gold-outline">
-                  Submit a Car to Sell
+                <Link to="/car-comparison" className="btn btn-gold-outline">
+                  Compare Cars &amp; Fuels
+                </Link>
+                <Link to="/about" className="btn btn-gold-outline">
+                  More About Us
                 </Link>
               </div>
             </div>
@@ -292,6 +297,9 @@ export default function HomePage() {
               </Link>
               <Link to="/sell" className="btn btn-gold-outline" style={{ padding: '13px 26px', fontSize: '1rem' }}>
                 Sell Your Car
+              </Link>
+              <Link to="/guides" className="btn btn-gold-outline" style={{ padding: '13px 26px', fontSize: '1rem' }}>
+                <BookOpen size={17} /> Car Guides
               </Link>
             </div>
           </div>

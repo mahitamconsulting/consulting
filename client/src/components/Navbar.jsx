@@ -60,6 +60,10 @@ export default function Navbar() {
             Sell Your Car
           </Link>
 
+          <Link to="/guides" className={`nav-link ${location.pathname.startsWith('/guides') ? 'active' : ''}`}>
+            Guides
+          </Link>
+
           <Link to="/contact" className={`nav-link ${location.pathname === '/contact' ? 'active' : ''}`}>
             Contact
           </Link>

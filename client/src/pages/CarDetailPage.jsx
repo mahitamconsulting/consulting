@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, ShieldAlert, Fuel, Gauge, MapPin, Calendar, Settings2, Send } from 'lucide-react';
 import { apiFetch } from '../api/client';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 export default function CarDetailPage() {
   const { id } = useParams();
@@ -91,6 +92,13 @@ export default function CarDetailPage() {
   return (
     <div className="mt-page" style={{ minHeight: 'calc(100vh - 74px)' }}>
       <div className="container page-section">
+        <Breadcrumbs
+          items={[
+            { label: 'Home', to: '/' },
+            { label: 'Buy a Car', to: '/buy' },
+            { label: car.name },
+          ]}
+        />
         <Link to="/buy" className="btn btn-gold-outline btn-sm" style={{ marginBottom: 20 }}>
           <ArrowLeft size={15} /> Back to Buy Cars
         </Link>

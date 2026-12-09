@@ -1,7 +1,9 @@
 import { useEffect, useState, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { Search, RotateCcw } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import CarCard from '../components/CarCard';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 const FUEL_TYPES = ['All', 'Petrol', 'Diesel', 'Electric', 'Hybrid', 'CNG'];
 const CATEGORY_TABS = ['All', 'Available', 'Sold'];
@@ -51,11 +53,16 @@ export default function BuyCarsPage() {
     <div className="mt-page mt-page-buy" style={{ minHeight: 'calc(100vh - 74px)' }}>
       <section className="mt-subhero mt-subhero-buy">
         <div className="container mt-anim-up">
+          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Buy a Car' }]} />
           <div className="mt-eyebrow">MahiTam Inventory</div>
-          <h1>Buy a Car</h1>
+          <h1>Buy a Car with Guided Car Buying Assistance</h1>
           <p>
             Browse vehicles across All, Available, and Sold categories. Filter by car name, fuel
-            type, and budget range, then submit an enquiry to reserve your car.
+            type, and budget range, or explore our{' '}
+            <Link to="/used-car-consultation" style={{ color: 'var(--gold-light)', textDecoration: 'underline' }}>
+              used car consultation
+            </Link>{' '}
+            service.
           </p>
         </div>
       </section>

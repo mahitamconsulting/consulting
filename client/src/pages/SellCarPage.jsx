@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Send, ArrowLeft, Upload, X } from 'lucide-react';
 import { apiFetch } from '../api/client';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 const MONTHS = [
   { value: '01', label: 'Jan (01)' },
@@ -184,11 +185,12 @@ export default function SellCarPage() {
     <div className="mt-page mt-page-sell" style={{ minHeight: 'calc(100vh - 74px)' }}>
       <section className="mt-subhero mt-subhero-sell">
         <div className="container mt-anim-up">
+          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Sell Your Car' }]} />
           <div className="mt-eyebrow">Sell With MahiTam</div>
-          <h1>Sell Your Car</h1>
+          <h1>Sell Your Car with Transparent Selling Assistance</h1>
           <p>
-            Submit your contact, vehicle, and document details below. Our Admin team reviews every
-            listing before publishing it on MahiTam.
+            Submit your contact, vehicle, and document details below for guided car selling
+            assistance. Our Admin team reviews every listing before publishing it on MahiTam.
           </p>
         </div>
       </section>

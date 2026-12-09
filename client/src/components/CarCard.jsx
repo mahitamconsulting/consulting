@@ -12,7 +12,11 @@ export default function CarCard({ car }) {
   return (
     <div className="mt-dark-car-card mt-anim-up">
       <div className="car-img-wrap">
-        <img src={car.image} alt={car.name} />
+        <img
+          src={car.image}
+          alt={`${car.name} ${car.fuelType} ${car.transmission} ${car.location || ''}`.trim()}
+          loading="lazy"
+        />
         <span className={`badge ${statusClass} car-status-overlay`}>{car.status}</span>
       </div>
       <div className="car-body">

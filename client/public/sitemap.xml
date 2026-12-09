@@ -13,7 +13,63 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://mahitamconsulting.in/used-car-consultation</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mahitamconsulting.in/car-comparison</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mahitamconsulting.in/about</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://mahitamconsulting.in/contact</loc>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mahitamconsulting.in/guides</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mahitamconsulting.in/guides/how-to-choose-the-right-car-in-india-2026</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mahitamconsulting.in/guides/best-cars-under-10-lakh-in-india</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mahitamconsulting.in/guides/new-car-vs-used-car-which-is-better</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mahitamconsulting.in/guides/10-things-to-check-before-buying-used-car</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mahitamconsulting.in/guides/petrol-vs-diesel-vs-cng-which-is-better</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mahitamconsulting.in/guides/how-to-calculate-resale-value-of-your-car</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mahitamconsulting.in/guides/best-family-cars-in-india</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mahitamconsulting.in/guides/complete-used-car-buying-checklist</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mahitamconsulting.in/guides/how-to-sell-your-car-at-a-better-price</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mahitamconsulting.in/guides/common-mistakes-first-time-car-buyers-make</loc>
+    <priority>0.7</priority>
   </url>
 </urlset>

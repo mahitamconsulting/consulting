@@ -10,14 +10,15 @@ export default function Footer() {
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
               <img
                 src="/mahitam-logo.jpg"
-                alt="MahiTam Logo"
+                alt="MahiTam Car Consulting Logo"
+                loading="lazy"
                 style={{ height: 42, width: 'auto', borderRadius: 8, background: '#050811' }}
               />
               <span style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff' }}>MahiTam</span>
             </div>
             <p style={{ fontSize: '0.9rem', lineHeight: 1.7 }}>
               Independent online car consulting platform founded in 2026 in India, helping
-              customers make smarter car-buying and selling decisions.
+              customers across Tamil Nadu and India make smarter car-buying and selling decisions.
             </p>
           </div>
 
@@ -27,17 +28,18 @@ export default function Footer() {
               <Link to="/" className="mt-footer-link">Home</Link>
               <Link to="/buy" className="mt-footer-link">Buy a Car</Link>
               <Link to="/sell" className="mt-footer-link">Sell Your Car</Link>
-              <Link to="/contact" className="mt-footer-link">Contact &amp; Consultation</Link>
+              <Link to="/used-car-consultation" className="mt-footer-link">Used Car Consultation</Link>
+              <Link to="/car-comparison" className="mt-footer-link">Car Comparison</Link>
             </div>
           </div>
 
           <div>
-            <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: 14 }}>Sections</h4>
+            <h4 style={{ color: '#fff', fontSize: '0.95rem', marginBottom: 14 }}>Resources &amp; Info</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: '0.9rem' }}>
-              <a href="/#about" className="mt-footer-link">About MahiTam</a>
-              <a href="/#services" className="mt-footer-link">Our Services</a>
-              <a href="/#why-mahitam" className="mt-footer-link">Why Choose MahiTam?</a>
-              <a href="/#how-it-works" className="mt-footer-link">How It Works</a>
+              <Link to="/about" className="mt-footer-link">About Us</Link>
+              <Link to="/guides" className="mt-footer-link">Car Buying Guides</Link>
+              <Link to="/guides/complete-used-car-buying-checklist" className="mt-footer-link">Used Car Checklist</Link>
+              <Link to="/contact" className="mt-footer-link">Contact Us</Link>
             </div>
           </div>
 
@@ -70,7 +72,7 @@ export default function Footer() {
           }}
         >
           <span>Copyright &copy; 2026 MahiTam. All rights reserved.</span>
-          <span style={{ color: '#64748b' }}>MahiTam Car Consulting · India</span>
+          <span style={{ color: '#64748b' }}>MahiTam Car Consulting · Tamil Nadu &amp; India</span>
         </div>
       </div>
     </footer>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Send, Phone, Mail } from 'lucide-react';
 import { apiFetch } from '../api/client';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 const INITIAL_FORM = {
   name: '',
@@ -41,11 +42,12 @@ export default function ContactPage() {
     <div className="mt-page mt-page-contact" style={{ minHeight: 'calc(100vh - 74px)' }}>
       <section className="mt-subhero mt-subhero-contact">
         <div className="container mt-anim-up">
+          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]} />
           <div className="mt-eyebrow">Contact &amp; Consultation</div>
-          <h1>Talk to a MahiTam Expert</h1>
+          <h1>Talk to a MahiTam Car Buying &amp; Selling Expert</h1>
           <p>
-            Need personalized car-buying guidance, a comparison, or selling advice? Send your
-            request below and our Admin team will review it directly.
+            Looking for car buying consultation in Coimbatore, Chennai, Tamil Nadu, or anywhere in
+            India? Send your requirements below and our consulting team will respond.
           </p>
         </div>
       </section>
