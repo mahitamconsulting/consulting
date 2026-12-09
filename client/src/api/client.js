@@ -1,9 +1,17 @@
+const isLocalhost =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+const defaultApiBase = isLocalhost
+  ? '/api'
+  : 'https://consulting-d0pm.onrender.com/api';
+
 const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 const API_BASE = rawApiUrl
   ? rawApiUrl.endsWith('/api')
     ? rawApiUrl
     : `${rawApiUrl}/api`
-  : '/api';
+  : defaultApiBase;
 
 export async function apiFetch(path, options = {}) {
   const token = localStorage.getItem('autoconsult_token');
