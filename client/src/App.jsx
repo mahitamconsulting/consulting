@@ -38,11 +38,17 @@ function RouteMeta() {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    const isAdminRoute = pathname.startsWith('/admin');
     const meta = ROUTE_META[pathname] || ROUTE_META['/'];
-    document.title = meta.title;
+    document.title = isAdminRoute ? 'MahiTam Portal' : meta.title;
 
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', meta.description);
+
+    const robotsEl = document.querySelector('meta[name="robots"]');
+    if (robotsEl) {
+      robotsEl.setAttribute('content', isAdminRoute ? 'noindex, nofollow' : 'index, follow');
+    }
 
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl) canonicalEl.setAttribute('href', `https://mahitamconsulting.in${pathname}`);
