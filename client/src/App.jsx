@@ -18,6 +18,7 @@ import ContactPage from './pages/ContactPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { resolveSeoForPath, buildStructuredDataGraph } from './utils/seo';
 import { initAnalytics, trackPageView } from './utils/analytics';
+import { warmUpApi } from './api/client';
 
 const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
@@ -78,6 +79,10 @@ function AdminRoute() {
 }
 
 export function AppShell() {
+  useEffect(() => {
+    warmUpApi();
+  }, []);
+
   return (
     <AuthProvider>
       <RouteMeta />

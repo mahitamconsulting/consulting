@@ -2,18 +2,36 @@ const User = require('./models/User');
 const Car = require('./models/Car');
 
 async function seedIfEmpty() {
+  const adminEmail = (process.env.ADMIN_EMAIL || '').toLowerCase().trim();
+  const adminPassword = process.env.ADMIN_PASSWORD || '';
+
   let admin = await User.findOne({ role: 'admin' });
   if (!admin) {
-    admin = await User.create({
-      name: 'MahiTam Admin',
-      email: 'admin@autoconsult.com',
-      password: 'password123',
-      role: 'admin',
-      phone: '+91 8428863860',
-      address: 'India',
-      isVerified: true,
-    });
-    console.log(`Seeded admin (${admin.email}).`);
+    if (!adminEmail || !adminPassword) {
+      console.warn('Skipping admin seed: set ADMIN_EMAIL and ADMIN_PASSWORD environment variables.');
+    } else {
+      admin = await User.create({
+        name: 'MahiTam Admin',
+        email: adminEmail,
+        password: adminPassword,
+        role: 'admin',
+        phone: '+91 8428863860',
+        address: 'Tiruppur, Tamil Nadu, India',
+        isVerified: true,
+      });
+      console.log('Seeded admin user from environment configuration.');
+    }
+  } else if (adminEmail && adminPassword) {
+    const emailChanged = admin.email !== adminEmail;
+    const passwordMatches = await admin.comparePassword(adminPassword);
+    if (emailChanged || !passwordMatches) {
+      admin.email = adminEmail;
+      if (!passwordMatches) {
+        admin.password = adminPassword;
+      }
+      await admin.save();
+      console.log('Synced admin credentials from environment configuration.');
+    }
   }
 
   const carCount = await Car.countDocuments();
@@ -34,7 +52,7 @@ async function seedIfEmpty() {
       description: 'Successfully sold through MahiTam Car Consulting.',
       image: '/cars/swift-sold.jpg',
       images: ['/cars/swift-sold.jpg'],
-      seller: admin._id,
+      seller: admin?._id || null,
       status: 'Sold',
     },
     {
@@ -51,7 +69,7 @@ async function seedIfEmpty() {
       description: 'Successfully sold through MahiTam Car Consulting.',
       image: '/cars/duster-sold.jpg',
       images: ['/cars/duster-sold.jpg'],
-      seller: admin._id,
+      seller: admin?._id || null,
       status: 'Sold',
     },
   ];

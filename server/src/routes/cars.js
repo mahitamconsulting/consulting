@@ -39,9 +39,11 @@ router.get('/', async (req, res) => {
     }
 
     const cars = await Car.find(query)
-      .select('-rcBookPhoto -sellerInfo -seller')
-      .sort({ createdAt: -1 });
+      .select('-rcBookPhoto -sellerInfo -seller -images')
+      .sort({ createdAt: -1 })
+      .lean();
 
+    res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=120');
     res.json({ cars });
   } catch (err) {
     res.status(500).json({ message: err.message || 'Failed to fetch cars.' });
@@ -64,10 +66,13 @@ router.get('/my-listings', authenticate, authorize('seller', 'admin'), async (re
 // GET /api/cars/:id - Single car details (public: excludes owner details & RC book photo)
 router.get('/:id', async (req, res) => {
   try {
-    const car = await Car.findById(req.params.id).select('-rcBookPhoto -sellerInfo -seller');
+    const car = await Car.findById(req.params.id)
+      .select('-rcBookPhoto -sellerInfo -seller')
+      .lean();
     if (!car) {
       return res.status(404).json({ message: 'Car not found.' });
     }
+    res.set('Cache-Control', 'public, max-age=30, stale-while-revalidate=120');
     res.json({ car });
   } catch (err) {
     res.status(500).json({ message: err.message || 'Failed to fetch car details.' });

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, ShieldAlert, Fuel, Gauge, MapPin, Calendar, Settings2, Send } from 'lucide-react';
-import { apiFetch } from '../api/client';
+import { apiFetch, getCachedCarSummary } from '../api/client';
 import Breadcrumbs from '../components/Breadcrumbs';
 
 export default function CarDetailPage() {
@@ -10,6 +10,7 @@ export default function CarDetailPage() {
   const [car, setCar] = useState(null);
   const [activeImage, setActiveImage] = useState('');
   const [loading, setLoading] = useState(true);
+  const [slowLoad, setSlowLoad] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -22,13 +23,43 @@ export default function CarDetailPage() {
   });
 
   useEffect(() => {
+    let active = true;
+    const cachedCar = getCachedCarSummary(id);
+    if (cachedCar) {
+      setCar(cachedCar);
+      setActiveImage(cachedCar?.images?.[0] || cachedCar?.image || '');
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
+
+    const slowTimer = setTimeout(() => {
+      if (active && !cachedCar) setSlowLoad(true);
+    }, 2500);
+
     apiFetch(`/cars/${id}`)
       .then((data) => {
+        if (!active) return;
         setCar(data.car);
         setActiveImage(data.car?.images?.[0] || data.car?.image || '');
+        setError('');
       })
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+      .catch((err) => {
+        if (!active) return;
+        if (!cachedCar) setError(err.message);
+      })
+      .finally(() => {
+        clearTimeout(slowTimer);
+        if (active) {
+          setLoading(false);
+          setSlowLoad(false);
+        }
+      });
+
+    return () => {
+      active = false;
+      clearTimeout(slowTimer);
+    };
   }, [id]);
 
   const handleEnquirySubmit = async (e) => {
@@ -66,7 +97,11 @@ export default function CarDetailPage() {
   if (loading) {
     return (
       <div className="mt-page" style={{ minHeight: 'calc(100vh - 74px)' }}>
-        <div className="container page-section">Loading car details...</div>
+        <div className="container page-section">
+          {slowLoad
+            ? 'Waking up the vehicle server and loading car details (this can take 20–40 seconds after inactivity)...'
+            : 'Loading car details...'}
+        </div>
       </div>
     );
   }

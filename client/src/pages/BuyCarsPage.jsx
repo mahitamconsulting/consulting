@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, RotateCcw, CheckCircle2, ArrowRight } from 'lucide-react';
-import { apiFetch } from '../api/client';
+import { apiFetch, getCachedApi } from '../api/client';
 import CarCard from '../components/CarCard';
 import Breadcrumbs from '../components/Breadcrumbs';
 
@@ -11,6 +11,8 @@ const CATEGORY_TABS = ['All', 'Available', 'Sold'];
 export default function BuyCarsPage() {
   const [cars, setCars] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [slowLoad, setSlowLoad] = useState(false);
+  const [loadError, setLoadError] = useState('');
   const [category, setCategory] = useState('All');
   const [search, setSearch] = useState('');
   const [fuelType, setFuelType] = useState('All');
@@ -18,21 +20,40 @@ export default function BuyCarsPage() {
   const [maxPrice, setMaxPrice] = useState('');
 
   const fetchCars = useCallback(async () => {
-    setLoading(true);
-    try {
-      const params = new URLSearchParams();
-      if (search.trim()) params.set('search', search.trim());
-      if (fuelType !== 'All') params.set('fuelType', fuelType);
-      if (minPrice !== '') params.set('minPrice', minPrice);
-      if (maxPrice !== '') params.set('maxPrice', maxPrice);
-      if (category !== 'All') params.set('status', category);
+    const params = new URLSearchParams();
+    if (search.trim()) params.set('search', search.trim());
+    if (fuelType !== 'All') params.set('fuelType', fuelType);
+    if (minPrice !== '') params.set('minPrice', minPrice);
+    if (maxPrice !== '') params.set('maxPrice', maxPrice);
+    if (category !== 'All') params.set('status', category);
 
-      const data = await apiFetch(`/cars?${params.toString()}`);
+    const path = `/cars?${params.toString()}`;
+    const cached = getCachedApi(path);
+    if (cached?.cars) {
+      setCars(cached.cars);
+      setLoading(false);
+      setSlowLoad(false);
+    } else {
+      setLoading(true);
+    }
+
+    setLoadError('');
+    const slowTimer = setTimeout(() => {
+      if (!cached?.cars) setSlowLoad(true);
+    }, 2500);
+
+    try {
+      const data = await apiFetch(path);
       setCars(data.cars || []);
     } catch (err) {
       console.error(err);
+      if (!cached?.cars) {
+        setLoadError(err.message || 'Unable to load cars right now. Please try again.');
+      }
     } finally {
+      clearTimeout(slowTimer);
       setLoading(false);
+      setSlowLoad(false);
     }
   }, [search, fuelType, minPrice, maxPrice, category]);
 
@@ -171,10 +192,23 @@ export default function BuyCarsPage() {
         </div>
 
         <div style={{ marginBottom: 14, color: '#94a3b8', fontSize: '0.92rem', fontWeight: 600 }}>
-          {loading ? 'Loading cars...' : `Showing ${cars.length} ${category.toLowerCase()} car${cars.length === 1 ? '' : 's'}`}
+          {loading
+            ? slowLoad
+              ? 'Waking up the vehicle server (first load after inactivity can take 20–40 seconds)...'
+              : 'Loading cars...'
+            : `Showing ${cars.length} ${category.toLowerCase()} car${cars.length === 1 ? '' : 's'}`}
         </div>
 
-        {!loading && cars.length === 0 ? (
+        {loadError && (
+          <div className="alert alert-error" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
+            <span>{loadError}</span>
+            <button type="button" onClick={fetchCars} className="btn btn-gold-outline btn-sm">
+              Retry
+            </button>
+          </div>
+        )}
+
+        {!loading && !loadError && cars.length === 0 ? (
           <div className="mt-dark-surface" style={{ padding: 40, textAlign: 'center', color: '#94a3b8' }}>
             No cars found in the <strong>{category}</strong> category with your current filters.{' '}
             <Link to="/contact" style={{ color: 'var(--gold-light)', textDecoration: 'underline' }}>
