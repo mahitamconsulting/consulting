@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Send, Phone, Mail, MessageCircle, MapPin } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import Breadcrumbs from '../components/Breadcrumbs';
+import PhoneInput from '../components/PhoneInput';
 import { SERVICE_AREAS, buildWhatsAppUrl } from '../utils/seo';
 
 const INITIAL_FORM = {
@@ -28,7 +29,10 @@ export default function ContactPage() {
     try {
       const data = await apiFetch('/contacts', {
         method: 'POST',
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          phone: `+91 ${form.phone}`,
+        }),
       });
       setSuccess(data.message);
       setForm(INITIAL_FORM);
@@ -89,12 +93,9 @@ export default function ContactPage() {
 
               <div className="form-group">
                 <label>Phone Number *</label>
-                <input
-                  className="input"
-                  required
-                  placeholder="+91 98765 43210"
+                <PhoneInput
                   value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  onChange={(phone) => setForm({ ...form, phone })}
                 />
               </div>
 

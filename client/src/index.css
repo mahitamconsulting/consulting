@@ -1157,4 +1157,40 @@ th {
   transform: translateY(-1px);
 }
 
+.mt-phone-wrap {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #070b16;
+}
+
+.mt-phone-wrap:focus-within {
+  border-color: var(--gold);
+  outline: 2px solid rgba(212, 168, 67, 0.22);
+}
+
+.mt-phone-prefix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  background: rgba(212, 168, 67, 0.12);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--gold-light);
+  font-weight: 700;
+  font-size: 0.92rem;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.mt-dark-surface .mt-phone-input {
+  border: none !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  flex: 1;
+}
+
 

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Send, ArrowLeft, Upload, X } from 'lucide-react';
 import { apiFetch } from '../api/client';
 import Breadcrumbs from '../components/Breadcrumbs';
+import PhoneInput from '../components/PhoneInput';
 
 const MONTHS = [
   { value: '01', label: 'Jan (01)' },
@@ -169,7 +170,10 @@ export default function SellCarPage() {
     try {
       const data = await apiFetch('/sell-requests', {
         method: 'POST',
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          sellerPhone: `+91 ${form.sellerPhone}`,
+        }),
       });
       setSuccess(data.message);
       setForm(INITIAL_FORM);
@@ -232,12 +236,10 @@ export default function SellCarPage() {
                 </div>
                 <div className="form-group">
                   <label>Contact Phone *</label>
-                  <input
-                    className="input"
-                    required
-                    placeholder="+91 98765 43210"
+                  <PhoneInput
+                    name="sellerPhone"
                     value={form.sellerPhone}
-                    onChange={(e) => setForm({ ...form, sellerPhone: e.target.value })}
+                    onChange={(sellerPhone) => setForm({ ...form, sellerPhone })}
                   />
                 </div>
                 <div className="form-group">
