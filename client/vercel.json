@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/sitemap-cars.xml",
+      "destination": "https://consulting-d0pm.onrender.com/api/cars/sitemap.xml"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

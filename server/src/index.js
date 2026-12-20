@@ -87,6 +87,18 @@ app.use('/api', (req, res) => {
   res.status(404).json({ message: `API route not found: ${req.method} ${req.originalUrl}` });
 });
 
+app.get('/sitemap-cars.xml', async (req, res) => {
+  try {
+    await ensureInitialized();
+    const xml = await carRoutes.buildCarsSitemapXml();
+    res.set('Content-Type', 'application/xml; charset=utf-8');
+    res.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
+    res.send(xml);
+  } catch (err) {
+    res.status(500).send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>');
+  }
+});
+
 const clientDistPath = path.join(__dirname, '..', '..', 'client', 'dist');
 if (fs.existsSync(clientDistPath)) {
   app.use(express.static(clientDistPath));

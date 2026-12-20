@@ -1,5 +1,6 @@
 const User = require('./models/User');
 const Car = require('./models/Car');
+const { generateCarSlug } = require('./utils/carSlug');
 
 async function seedIfEmpty() {
   const adminEmail = (process.env.ADMIN_EMAIL || '').toLowerCase().trim();
@@ -34,10 +35,28 @@ async function seedIfEmpty() {
     }
   }
 
+  const existingWithoutSlug = await Car.find({
+    $or: [{ slug: { $exists: false } }, { slug: null }, { slug: '' }],
+  }).sort({ createdAt: 1 });
+
+  if (existingWithoutSlug.length > 0) {
+    for (const doc of existingWithoutSlug) {
+      const { slug, modelCount } = await generateCarSlug(Car, {
+        name: doc.name,
+        model: doc.model,
+        excludeId: doc._id,
+      });
+      doc.slug = slug;
+      doc.modelCount = modelCount;
+      await doc.save();
+    }
+    console.log(`Backfilled slugs for ${existingWithoutSlug.length} existing car(s).`);
+  }
+
   const carCount = await Car.countDocuments();
   if (carCount > 0) return;
 
-  const soldCars = [
+  const soldCarsData = [
     {
       name: 'Maruti Suzuki Swift DDiS',
       brand: 'Maruti Suzuki',
@@ -74,8 +93,14 @@ async function seedIfEmpty() {
     },
   ];
 
-  await Car.insertMany(soldCars);
-  console.log(`Seeded ${soldCars.length} sold cars.`);
+  for (const item of soldCarsData) {
+    const { slug, modelCount } = await generateCarSlug(Car, {
+      name: item.name,
+      model: item.model,
+    });
+    await Car.create({ ...item, slug, modelCount });
+  }
+  console.log(`Seeded ${soldCarsData.length} sold cars.`);
 }
 
 module.exports = seedIfEmpty;

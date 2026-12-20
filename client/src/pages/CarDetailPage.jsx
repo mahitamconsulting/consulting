@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, ShieldAlert, Fuel, Gauge, MapPin, Calendar, Settings2, Send } from 'lucide-react';
 import { apiFetch, getCachedCarSummary } from '../api/client';
 import Breadcrumbs from '../components/Breadcrumbs';
+import { SITE_URL } from '../utils/seo';
 
 export default function CarDetailPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const [car, setCar] = useState(null);
   const [activeImage, setActiveImage] = useState('');
@@ -43,6 +45,9 @@ export default function CarDetailPage() {
         setCar(data.car);
         setActiveImage(data.car?.images?.[0] || data.car?.image || '');
         setError('');
+        if (data.car?.slug && data.car.slug !== id) {
+          navigate(`/cars/${data.car.slug}`, { replace: true });
+        }
       })
       .catch((err) => {
         if (!active) return;
@@ -60,7 +65,103 @@ export default function CarDetailPage() {
       active = false;
       clearTimeout(slowTimer);
     };
-  }, [id]);
+  }, [id, navigate]);
+
+  useEffect(() => {
+    if (!car) return;
+
+    const canonicalSlug = car.slug || car._id;
+    const canonicalUrl = `${SITE_URL}/cars/${canonicalSlug}`;
+    const pricePart =
+      car.price > 0 ? ` · ₹${Number(car.price).toLocaleString('en-IN')}` : '';
+    const locationPart = car.location ? ` in ${car.location}` : '';
+    const title = `${car.name} (${car.fuelType}, ${car.transmission})${locationPart} | MahiTam`;
+    const description = `Used ${car.name} (${car.brand} ${car.model}, ${car.fuelType}, ${car.transmission}${car.year ? `, ${car.year}` : ''})${locationPart}${pricePart}. Status: ${car.status}. Consult MahiTam for used car guidance and buyer enquiry.`;
+
+    document.title = title;
+    const setMeta = (selector, attr, val) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, val);
+    };
+
+    setMeta('meta[name="description"]', 'content', description);
+    setMeta('link[rel="canonical"]', 'href', canonicalUrl);
+    setMeta('meta[property="og:title"]', 'content', title);
+    setMeta('meta[property="og:description"]', 'content', description);
+    setMeta('meta[property="og:url"]', 'content', canonicalUrl);
+    setMeta('meta[name="twitter:title"]', 'content', title);
+    setMeta('meta[name="twitter:description"]', 'content', description);
+
+    const safeImageUrl =
+      car.image && !car.image.startsWith('data:')
+        ? car.image.startsWith('http')
+          ? car.image
+          : `${SITE_URL}${car.image.startsWith('/') ? '' : '/'}${car.image}`
+        : `${SITE_URL}/mahitam-logo.jpg`;
+
+    setMeta('meta[property="og:image"]', 'content', safeImageUrl);
+    setMeta('meta[name="twitter:image"]', 'content', safeImageUrl);
+
+    const existingScript = document.getElementById('mt-dynamic-ldjson');
+    if (existingScript) existingScript.remove();
+
+    const vehicleSchema = {
+      '@type': 'Car',
+      name: car.name,
+      brand: {
+        '@type': 'Brand',
+        name: car.brand,
+      },
+      model: car.model,
+      fuelType: car.fuelType,
+      vehicleTransmission: car.transmission,
+      color: car.color || undefined,
+      modelDate: car.year ? String(car.year) : undefined,
+      mileageFromOdometer:
+        car.kilometersDriven || car.mileage
+          ? {
+              '@type': 'QuantitativeValue',
+              value: Number(car.kilometersDriven || car.mileage),
+              unitCode: 'KMT',
+            }
+          : undefined,
+      description: car.description || description,
+      image: safeImageUrl,
+      url: canonicalUrl,
+    };
+
+    if (car.price > 0) {
+      vehicleSchema.offers = {
+        '@type': 'Offer',
+        price: Number(car.price),
+        priceCurrency: 'INR',
+        availability:
+          car.status === 'Available'
+            ? 'https://schema.org/InStock'
+            : 'https://schema.org/OutOfStock',
+        url: canonicalUrl,
+      };
+    }
+
+    const script = document.createElement('script');
+    script.id = 'mt-dynamic-ldjson';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Buy a Car', item: `${SITE_URL}/buy` },
+            { '@type': 'ListItem', position: 3, name: car.name, item: canonicalUrl },
+          ],
+        },
+        vehicleSchema,
+      ],
+    });
+    document.head.appendChild(script);
+  }, [car]);
 
   const handleEnquirySubmit = async (e) => {
     e.preventDefault();

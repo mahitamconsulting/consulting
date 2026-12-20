@@ -3,3 +3,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://mahitamconsulting.in/sitemap.xml
+Sitemap: https://mahitamconsulting.in/sitemap-cars.xml

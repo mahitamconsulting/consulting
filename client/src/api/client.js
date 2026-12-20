@@ -45,14 +45,14 @@ export function getCachedApi(path) {
   return null;
 }
 
-export function getCachedCarSummary(id) {
-  if (!id) return null;
-  const direct = getCachedApi(`/cars/${id}`);
+export function getCachedCarSummary(idOrSlug) {
+  if (!idOrSlug) return null;
+  const direct = getCachedApi(`/cars/${idOrSlug}`);
   if (direct?.car) return direct.car;
 
   for (const [key, entry] of memoryCache.entries()) {
     if ((key === '/cars' || key.startsWith('/cars?')) && entry?.data?.cars) {
-      const found = entry.data.cars.find((c) => c._id === id);
+      const found = entry.data.cars.find((c) => c._id === idOrSlug || c.slug === idOrSlug);
       if (found) return found;
     }
   }
@@ -62,7 +62,7 @@ export function getCachedCarSummary(id) {
       const raw = window.sessionStorage.getItem(`${CACHE_PREFIX}/cars?`);
       if (raw) {
         const parsed = JSON.parse(raw);
-        const found = parsed?.data?.cars?.find((c) => c._id === id);
+        const found = parsed?.data?.cars?.find((c) => c._id === idOrSlug || c.slug === idOrSlug);
         if (found) return found;
       }
     } catch {

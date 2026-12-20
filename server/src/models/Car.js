@@ -3,6 +3,15 @@ const mongoose = require('mongoose');
 const carSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
+    slug: {
+      type: String,
+      unique: true,
+      sparse: true,
+      lowercase: true,
+      trim: true,
+      index: true,
+    },
+    modelCount: { type: Number, default: 1, min: 1 },
     brand: { type: String, required: true, trim: true },
     model: { type: String, required: true, trim: true },
     year: { type: Number, required: false },

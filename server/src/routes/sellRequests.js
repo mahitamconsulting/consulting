@@ -4,6 +4,7 @@ const Car = require('../models/Car');
 const User = require('../models/User');
 const Notification = require('../models/Notification');
 const { authenticate, authorize } = require('../middleware/auth');
+const { generateCarSlug } = require('../utils/carSlug');
 
 const router = express.Router();
 
@@ -136,8 +137,15 @@ router.post('/:id/approve', authenticate, authorize('admin'), async (req, res) =
       return res.status(400).json({ message: 'This sell request is already approved and published.' });
     }
 
+    const { slug, modelCount } = await generateCarSlug(Car, {
+      name: sellRequest.carName,
+      model: sellRequest.model,
+    });
+
     const car = await Car.create({
       name: sellRequest.carName,
+      slug,
+      modelCount,
       brand: sellRequest.brand,
       model: sellRequest.model,
       year: sellRequest.year,

@@ -1,8 +1,37 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const Car = require('../models/Car');
 const { authenticate, authorize } = require('../middleware/auth');
+const { generateCarSlug } = require('../utils/carSlug');
 
 const router = express.Router();
+
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+async function buildCarsSitemapXml() {
+  const cars = await Car.find({ slug: { $exists: true, $ne: '' } })
+    .select('slug updatedAt createdAt')
+    .sort({ updatedAt: -1 })
+    .lean();
+
+  const urls = cars
+    .map((car) => {
+      const lastmod = new Date(car.updatedAt || car.createdAt || Date.now())
+        .toISOString()
+        .slice(0, 10);
+      return `  <url>\n    <loc>https://mahitamconsulting.in/cars/${escapeXml(car.slug)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>0.7</priority>\n  </url>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
 
 // GET /api/cars - Public list with car name search, fuelType, budget range (minPrice, maxPrice), status, transmission
 router.get('/', async (req, res) => {
@@ -50,6 +79,18 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET /api/cars/sitemap.xml - Dynamic XML sitemap for all indexed car detail slugs
+router.get('/sitemap.xml', async (req, res) => {
+  try {
+    const xml = await buildCarsSitemapXml();
+    res.set('Content-Type', 'application/xml; charset=utf-8');
+    res.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
+    res.send(xml);
+  } catch (err) {
+    res.status(500).send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>');
+  }
+});
+
 // GET /api/cars/my-listings - Seller's own cars
 router.get('/my-listings', authenticate, authorize('seller', 'admin'), async (req, res) => {
   try {
@@ -63,10 +104,15 @@ router.get('/my-listings', authenticate, authorize('seller', 'admin'), async (re
   }
 });
 
-// GET /api/cars/:id - Single car details (public: excludes owner details & RC book photo)
+// GET /api/cars/:id - Single car details by ObjectId or slug (public: excludes owner details & RC book photo)
 router.get('/:id', async (req, res) => {
   try {
-    const car = await Car.findById(req.params.id)
+    const param = String(req.params.id || '').trim();
+    const query = mongoose.Types.ObjectId.isValid(param)
+      ? { $or: [{ _id: param }, { slug: param.toLowerCase() }] }
+      : { slug: param.toLowerCase() };
+
+    const car = await Car.findOne(query)
       .select('-rcBookPhoto -sellerInfo -seller')
       .lean();
     if (!car) {
@@ -103,8 +149,15 @@ router.post('/', authenticate, authorize('seller', 'admin'), async (req, res) =>
       });
     }
 
+    const { slug, modelCount } = await generateCarSlug(Car, {
+      name: name.trim(),
+      model: model.trim(),
+    });
+
     const car = await Car.create({
       name: name.trim(),
+      slug,
+      modelCount,
       brand: brand.trim(),
       model: model.trim(),
       year: Number(year),
@@ -192,3 +245,4 @@ router.delete('/:id', authenticate, authorize('seller', 'admin'), async (req, re
 });
 
 module.exports = router;
+module.exports.buildCarsSitemapXml = buildCarsSitemapXml;

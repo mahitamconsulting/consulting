@@ -1,4 +1,9 @@
 [[redirects]]
+  from = "/sitemap-cars.xml"
+  to = "https://consulting-d0pm.onrender.com/api/cars/sitemap.xml"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

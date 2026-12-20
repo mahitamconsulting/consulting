@@ -60,7 +60,7 @@ export default function CarCard({ car }) {
         </div>
 
         <div style={{ marginTop: 'auto', paddingTop: 8 }}>
-          <Link to={`/cars/${car._id}`} className="btn btn-gold" style={{ width: '100%' }}>
+          <Link to={`/cars/${car.slug || car._id}`} className="btn btn-gold" style={{ width: '100%' }}>
             {car.status === 'Available' ? 'View & Enquire' : `View Status (${car.status})`}
           </Link>
         </div>
