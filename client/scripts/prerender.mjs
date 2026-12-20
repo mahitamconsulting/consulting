@@ -33,6 +33,14 @@ async function run() {
   const templatePath = path.join(distDir, 'index.html');
   const template = fs.readFileSync(templatePath, 'utf-8');
 
+  // Create clean SPA fallback without Homepage's canonical/HTML for dynamic routes like /cars/:slug
+  const spaFallbackHtml = template.replace(
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>\s*/i,
+    ''
+  );
+  fs.writeFileSync(path.join(distDir, 'spa.html'), spaFallbackHtml, 'utf-8');
+  console.log('Generated clean SPA fallback: spa.html');
+
   const ssrEntryUrl = pathToFileURL(path.join(ssrDir, 'entry-server.js')).href;
   const { getPrerenderRoutes, renderRoute } = await import(ssrEntryUrl);
 

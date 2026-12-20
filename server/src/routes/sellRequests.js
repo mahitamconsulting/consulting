@@ -5,6 +5,7 @@ const User = require('../models/User');
 const Notification = require('../models/Notification');
 const { authenticate, authorize } = require('../middleware/auth');
 const { generateCarSlug } = require('../utils/carSlug');
+const { notifyIndexNow } = require('../utils/indexNow');
 
 const router = express.Router();
 
@@ -178,6 +179,7 @@ router.post('/:id/approve', authenticate, authorize('admin'), async (req, res) =
     sellRequest.publishedCar = car._id;
     if (req.body?.adminNote) sellRequest.adminNote = req.body.adminNote;
     await sellRequest.save();
+    notifyIndexNow(car.slug);
 
     res.json({
       message: `"${car.name}" approved and published to the car catalog!`,
@@ -200,6 +202,7 @@ router.patch('/:id/reject', authenticate, authorize('admin'), async (req, res) =
     sellRequest.status = 'Rejected';
     if (req.body?.adminNote) sellRequest.adminNote = req.body.adminNote;
     await sellRequest.save();
+    notifyIndexNow(car.slug);
 
     res.json({ message: 'Sell request marked as Rejected.', sellRequest });
   } catch (err) {

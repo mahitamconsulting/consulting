@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const Car = require('../models/Car');
 const { authenticate, authorize } = require('../middleware/auth');
 const { generateCarSlug } = require('../utils/carSlug');
+const { notifyIndexNow } = require('../utils/indexNow');
 
 const router = express.Router();
 
@@ -177,6 +178,7 @@ router.post('/', authenticate, authorize('seller', 'admin'), async (req, res) =>
     });
 
     const populated = await car.populate('seller', 'name email phone isVerified');
+    notifyIndexNow(car.slug);
     res.status(201).json({ car: populated });
   } catch (err) {
     res.status(500).json({ message: err.message || 'Failed to create car listing.' });
@@ -218,6 +220,7 @@ router.put('/:id', authenticate, authorize('seller', 'admin'), async (req, res) 
     });
 
     await car.save();
+    notifyIndexNow(car.slug);
     const populated = await car.populate('seller', 'name email phone isVerified');
     res.json({ car: populated });
   } catch (err) {
@@ -237,7 +240,9 @@ router.delete('/:id', authenticate, authorize('seller', 'admin'), async (req, re
       return res.status(403).json({ message: 'You can only delete your own car listings.' });
     }
 
+    const deletedSlug = car.slug;
     await car.deleteOne();
+    notifyIndexNow(deletedSlug);
     res.json({ message: 'Car listing deleted.' });
   } catch (err) {
     res.status(500).json({ message: err.message || 'Failed to delete car.' });

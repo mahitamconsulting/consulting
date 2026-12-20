@@ -28,6 +28,16 @@ function setMetaAttr(selector, attr, value) {
   if (el) el.setAttribute(attr, value);
 }
 
+function setCanonical(href) {
+  let el = document.querySelector('link[rel="canonical"]');
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', 'canonical');
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
 function RouteMeta() {
   const { pathname } = useLocation();
 
@@ -38,7 +48,7 @@ function RouteMeta() {
 
     setMetaAttr('meta[name="description"]', 'content', seo.description);
     setMetaAttr('meta[name="robots"]', 'content', seo.robots);
-    setMetaAttr('link[rel="canonical"]', 'href', seo.canonical);
+    setCanonical(seo.canonical);
     setMetaAttr('meta[property="og:title"]', 'content', seo.title);
     setMetaAttr('meta[property="og:description"]', 'content', seo.description);
     setMetaAttr('meta[property="og:type"]', 'content', seo.ogType || 'website');

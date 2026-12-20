@@ -103,7 +103,8 @@ const clientDistPath = path.join(__dirname, '..', '..', 'client', 'dist');
 if (fs.existsSync(clientDistPath)) {
   app.use(express.static(clientDistPath));
   app.use((req, res) => {
-    res.sendFile(path.join(clientDistPath, 'index.html'));
+    const spaPath = path.join(clientDistPath, 'spa.html');
+    res.sendFile(fs.existsSync(spaPath) ? spaPath : path.join(clientDistPath, 'index.html'));
   });
 }
 
