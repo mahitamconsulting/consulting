@@ -2,8 +2,8 @@ name: Keep Render Backend Awake
 
 on:
   schedule:
-    # Ping every 10 minutes to reduce Render free-tier 15-minute idle sleep
-    - cron: '*/10 * * * *'
+    # Ping every 5 minutes so even with GitHub Actions cron jitter, Render stays under its 15-min idle limit
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 jobs:
@@ -13,7 +13,32 @@ jobs:
       - name: Ping Render API health endpoint
         run: |
           URL="https://consulting-d0pm.onrender.com/api/health"
-          echo "Pinging $URL ..."
-          curl -fsS --retry 3 --retry-delay 10 --max-time 60 "$URL"
-          echo ""
-          echo "Ping succeeded."
+          MAX_ATTEMPTS=6
+          SLEEP_SECS=10
+
+          for ATTEMPT in $(seq 1 $MAX_ATTEMPTS); do
+            echo "Attempt $ATTEMPT/$MAX_ATTEMPTS: GET $URL"
+            BODY_FILE=$(mktemp)
+            HTTP_CODE=$(curl -sS -o "$BODY_FILE" -w "%{http_code}" \
+              --max-time 45 \
+              -A "Mozilla/5.0 (compatible; MahiTam-HealthCheck/1.0)" \
+              -H "Accept: application/json" \
+              "$URL" || echo "000")
+            BODY=$(cat "$BODY_FILE")
+            rm -f "$BODY_FILE"
+
+            echo "HTTP $HTTP_CODE | Response: $BODY"
+
+            if [ "$HTTP_CODE" = "200" ]; then
+              echo "Render backend is awake and healthy."
+              exit 0
+            fi
+
+            if [ "$ATTEMPT" -lt "$MAX_ATTEMPTS" ]; then
+              echo "Waiting ${SLEEP_SECS}s before retry..."
+              sleep "$SLEEP_SECS"
+            fi
+          done
+
+          echo "Failed after $MAX_ATTEMPTS attempts (last HTTP status: $HTTP_CODE)."
+          exit 1

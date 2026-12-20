@@ -17,6 +17,24 @@ const contactRoutes = require('./routes/contacts');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+let dbReady = false;
+let initPromise = null;
+
+function ensureInitialized() {
+  if (dbReady) return Promise.resolve();
+  if (!initPromise) {
+    initPromise = (async () => {
+      await connectDB();
+      await seedIfEmpty();
+      dbReady = true;
+    })().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
+}
+
 const allowedOrigins = (
   process.env.CLIENT_URL ||
   'https://mahitamconsulting.in,https://www.mahitamconsulting.in,http://localhost:5173'
@@ -40,7 +58,21 @@ app.use(express.json({ limit: '10mb' }));
 
 app.get('/api/health', (req, res) => {
   res.set('Cache-Control', 'no-store');
-  res.json({ status: 'ok', service: 'car-consulting-api', timestamp: new Date().toISOString() });
+  res.json({
+    status: 'ok',
+    service: 'car-consulting-api',
+    dbReady,
+    timestamp: new Date().toISOString(),
+  });
+});
+
+app.use('/api', async (req, res, next) => {
+  try {
+    await ensureInitialized();
+    next();
+  } catch (err) {
+    next(err);
+  }
 });
 
 app.use('/api/auth', authRoutes);
@@ -68,15 +100,9 @@ app.use((err, req, res, next) => {
   res.status(err.status || 500).json({ message: err.message || 'Internal server error' });
 });
 
-async function start() {
-  await connectDB();
-  await seedIfEmpty();
-  app.listen(PORT, () => {
-    console.log(`Car Consulting API running on http://localhost:${PORT}`);
+app.listen(PORT, () => {
+  console.log(`Car Consulting API running on http://localhost:${PORT}`);
+  ensureInitialized().catch((err) => {
+    console.error('Initial database connection/seed failed (will retry on request):', err);
   });
-}
-
-start().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
 });
